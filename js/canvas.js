@@ -173,7 +173,7 @@ function Banner() {
             
 	       //Redraw new circle for position if old circle has left canvas
             //Collapses page if you do window.width instead of doc. Problem.
-            if ((parts[i].x2 > $("#scrollbox").width()) || (parts[i].x2 < 0) || (parts[i].y2 > $("#scrollbox").height()) || (parts[i].x2 < 0)){
+            if ((parts[i].x2 > cwidth) || (parts[i].x2 < 0) || (parts[i].y2 > cheight) || (parts[i].y2 < 0)){
                 if(parts[i].o == false){
                     //figure out how to REPLACE circle instead of adding new one (save memory)
                     drawCircle(parts[i].x, parts[i].y);
@@ -241,16 +241,6 @@ function Banner() {
         start();
     }
     
-    function simulate(e) {
-        var evt = document.createEvent("MouseEvents");
-        evt.initMouseEvent("mousemove", true, true, window,
-    0, e.screenX, e.screenY, e.clientX, e.clientY, false, false, false, false, 0, null);
-        canvas.dispatchEvent(evt);
-    }
-
-    $("body > section, body > header").each(function(){
-        this.addEventListener("mousemove", simulate);
-    });
     
     /*function fitTextOnCanvas(contexttype, text, font, xPosition, yPosition) {
         // start with a large font size
