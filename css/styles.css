@@ -288,7 +288,8 @@ header .intro-text .name {
     text-align: left;
     font-family: 'Quicksand',"Helvetica Neue";
     font-weight: 400;
-    font-size: clamp(2rem, 8vw, 5.7rem);
+    font-size: clamp(1.5rem, 10.5vw, 5.7rem);
+    white-space: nowrap;
 }
 .intro-text{
     text-align: left;
@@ -300,8 +301,9 @@ header .intro-text .name {
     color: black;
     font-family: 'Quicksand',"Helvetica Neue";
     text-transform: uppercase;
-    font-size: clamp(1.2rem, 5vw, 3.75rem);
+    font-size: clamp(1rem, 5.5vw, 3.75rem);
     text-align: left;
+    white-space: nowrap;
 }
 
 
