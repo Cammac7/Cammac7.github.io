@@ -285,26 +285,23 @@ header {
 
 header .intro-text .name {
     color: black;
-    white-space: nowrap;
     text-align: left;
     font-family: 'Quicksand',"Helvetica Neue";
     font-weight: 400;
-    font-size: 5.7em;
+    font-size: clamp(2rem, 8vw, 5.7rem);
 }
 .intro-text{
     text-align: left;
     padding-left: 5%;
     font-family: 'Quicksand',"Helvetica Neue";
-    white-space: nowrap;
 }
 
 .skillz {
     color: black;
     font-family: 'Quicksand',"Helvetica Neue";
     text-transform: uppercase;
-    font-size: 3.75em;
+    font-size: clamp(1.2rem, 5vw, 3.75rem);
     text-align: left;
-
 }
 
 
