@@ -35,12 +35,6 @@ function Banner() {
 
     //var rect = svgtightbox.getBoundingClientRect();
 
-    //Get dynamic x/y locations of resume
-    var resumeTop = resumeImage.getBoundingClientRect().top + window.pageYOffset - resumeImage.ownerDocument.documentElement.clientTop -5;
-    var resumeLeft = resumeImage.getBoundingClientRect().left + window.pageXOffset - resumeImage.ownerDocument.documentElement.clientLeft - 8.5;
-    var resumeRight = resumeLeft + document.getElementById('resumeImage').offsetWidth+14.5;
-    var resumeBottom = resumeTop + document.getElementById('resumeImage').offsetHeight+14;
-    var resumeButtonRight = ((resumeLeft+resumeRight)/2)+125;
 
     //Get dynamic x/y locations of work boxes
     var leftTileLeft = pianimals.getBoundingClientRect().left + window.pageXOffset - pianimals.ownerDocument.documentElement.clientLeft - 8.5;
@@ -74,12 +68,6 @@ function Banner() {
     //Area of About div for random dot background
     /*^^&&var aboutTop = about.getBoundingClientRect().top + window.pageYOffset - about.ownerDocument.documentElement.clientTop;*/
 
-    //Get dynamic x/y locations of holler button
-    var hollerTop = hollerButton.getBoundingClientRect().top + window.pageYOffset - hollerButton.ownerDocument.documentElement.clientTop -5;
-    var hollerLeft = hollerButton.getBoundingClientRect().left + window.pageXOffset - resumeImage.ownerDocument.documentElement.clientLeft - 8.5;
-    var hollerRight = hollerLeft + document.getElementById('hollerButton').offsetWidth+16;
-    var hollerBottom = hollerTop + document.getElementById('hollerButton').offsetHeight+14;
-    var hollerMidy = (hollerBottom+hollerTop)/2;
     
     
 	this.initialize = function(canvas_id){
@@ -305,25 +293,6 @@ function Banner() {
         bgContext.lineTo(ncaabracketRight,ncaabracketTop);
         bgContext.lineTo(NUboxRight,ncaabracketTop);
         bgContext.lineTo(NUboxRight,NUboxTop);
-        
-        //from work to Resume
-        bgContext.lineTo(resumeLeft,NUboxTop);
-        bgContext.lineTo(resumeLeft, resumeTop-10);
-        bgContext.lineTo(resumeRight+7, resumeTop-10);
-        bgContext.lineTo(resumeRight+7, resumeBottom);
-        bgContext.lineTo(resumeLeft-1, resumeBottom);
-        bgContext.lineTo(resumeLeft-1, resumeTop);
-        bgContext.stroke();
-        bgContext.lineWidth="10";
-        //From resume to About
-        bgContext.moveTo(resumeRight+8,hollerMidy);
-        bgContext.lineTo(hollerLeft,hollerMidy);
-        
-        bgContext.moveTo(hollerLeft-5,hollerTop-5);
-        bgContext.lineTo(hollerRight+6,hollerTop-5);
-        bgContext.lineTo(hollerRight+6,hollerBottom+5);
-        bgContext.lineTo(hollerLeft-6,hollerBottom+5);
-        bgContext.lineTo(hollerLeft-6,hollerTop-5);
         bgContext.stroke();
     }
     
