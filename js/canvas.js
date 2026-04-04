@@ -54,16 +54,10 @@ function Banner() {
 		canvas.addEventListener('mousemove', MouseMove, false);
 		canvas.addEventListener('mouseout', MouseOut, false);
         
-        /*^^&&*/
-        /*$(window).bind('resize', function(e){
-            window.resizeEvt;
-            $(window).resize(function(){
-                clearTimeout(window.resizeEvt);
-                window.resizeEvt = setTimeout(function(){
-                    resizeCanvas();
-                }, 250);
-            });
-        });*/
+        $(window).on('resize', function(){
+            clearTimeout(window.resizeEvt);
+            window.resizeEvt = setTimeout(resizeCanvas, 250);
+        });
         
 		start();
         setInterval( update, 40 );
@@ -72,10 +66,11 @@ function Banner() {
 	var start = function(){
 		bgContext.fillStyle = "#333";
         bgContext.fontWeight = "300";
-		bgContext.font = '167px Arial';
-        
-        bgContext.fillText(keyword, 53, 410);
-        bgContext.fillText(keyword2, 55, 550);
+        var fontSize = Math.floor(cheight * 0.13);
+		bgContext.font = fontSize + 'px Arial';
+
+        bgContext.fillText(keyword, Math.floor(cwidth * 0.04), Math.floor(cheight * 0.42));
+        bgContext.fillText(keyword2, Math.floor(cwidth * 0.04), Math.floor(cheight * 0.42) + Math.floor(fontSize * 1.35));
         
         
         /*
@@ -233,11 +228,16 @@ function Banner() {
 	}
     
     function resizeCanvas(){
-        //dynamicPathValues();
+        cwidth = $(window).width();
+        cheight = $(window).height();
+        canvas.width = cwidth;
+        canvas.height = cheight;
+        bgCanvas.width = cwidth;
+        bgCanvas.height = cheight;
         context.clearRect(0, 0, canvas.width, canvas.height);
         bgContext.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
         coords = [];
-        parts =[];
+        parts = [];
         start();
     }
     
