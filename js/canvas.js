@@ -55,7 +55,10 @@ function Banner() {
 		canvas.addEventListener('mousemove', MouseMove, false);
 		canvas.addEventListener('mouseout', MouseOut, false);
         
+        var lastWidth = cwidth;
         $(window).on('resize', function(){
+            if ($(window).width() === lastWidth) return;
+            lastWidth = $(window).width();
             clearTimeout(window.resizeEvt);
             window.resizeEvt = setTimeout(resizeCanvas, 250);
         });
