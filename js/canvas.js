@@ -54,6 +54,9 @@ function Banner() {
         
 		canvas.addEventListener('mousemove', MouseMove, false);
 		canvas.addEventListener('mouseout', MouseOut, false);
+        canvas.addEventListener('touchstart', TouchMove, {passive: false});
+        canvas.addEventListener('touchmove', TouchMove, {passive: false});
+        canvas.addEventListener('touchend', MouseOut, false);
         
         var lastWidth = cwidth;
         $(window).on('resize', function(){
@@ -218,8 +221,17 @@ function Banner() {
 	var MouseOut = function(e) {
 		mouseOnScreen = false;
 		mouse.x = -100;
-		mouse.y = -100;	
+		mouse.y = -100;
 	}
+
+    var TouchMove = function(e) {
+        e.preventDefault();
+        var touch = e.touches[0];
+        var rect = canvas.getBoundingClientRect();
+        mouseOnScreen = true;
+        mouse.x = touch.clientX - rect.left;
+        mouse.y = touch.clientY - rect.top;
+    }
 	
 	//Clear the on screen canvas
 	var clear = function(){
