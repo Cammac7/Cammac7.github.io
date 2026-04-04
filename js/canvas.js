@@ -29,46 +29,14 @@ function Banner() {
     /*^^&&var sbox = document.getElementById("scrollbox");
     var scrollrect = sbox.getBoundingClientRect();*/
     
-    //set cwidth and cheight to scrollbox width and height
-    var cwidth = $("#scrollbox").width();
-    var cheight = $("#scrollbox").height();
+    var cwidth = $(window).width();
+    var cheight = $(window).height();
 
     //var rect = svgtightbox.getBoundingClientRect();
 
 
-    //Get dynamic x/y locations of work boxes
-    var leftTileLeft = pianimals.getBoundingClientRect().left + window.pageXOffset - pianimals.ownerDocument.documentElement.clientLeft - 8.5;
-    var leftTileTop = pianimals.getBoundingClientRect().top;
-    console.log(leftTileTop);
-    /*var topsvgs = rect.top + window.pageYOffset - svgtightbox.ownerDocument.documentElement.clientTop;
-    var bottomsvgs = topsvgs+rect.height;
-    var centersvgdivx = (rect.left + rect.right)/2;
-    var centersvgdivy = (topsvgs + bottomsvgs)/2;
-    var svgboxwidth = rect.width;*/
-
-    /*var svghalf = trione.getBoundingClientRect().top + window.pageYOffset - trione.ownerDocument.documentElement.clientTop;*/
-    
-    //Northwestern Box
-    var NUboxTop = websites.getBoundingClientRect().top + window.pageYOffset - websites.ownerDocument.documentElement.clientTop -5;
-    var NUboxLeft = websites.getBoundingClientRect().left + window.pageXOffset - websites.ownerDocument.documentElement.clientLeft - 8.5;
-    var NUboxRight = NUboxLeft + document.getElementById('websites').offsetWidth+16;
-    var NUboxBottom = NUboxTop + document.getElementById('websites').offsetHeight+14;
-    //Pianimals Box
-    var pianimalsLeft = pianimals.getBoundingClientRect().left + window.pageXOffset - pianimals.ownerDocument.documentElement.clientLeft - 8.5;
-    var pianimalsTop = pianimals.getBoundingClientRect().top + window.pageYOffset - pianimals.ownerDocument.documentElement.clientTop -5;
-    var pianimalsBottom = pianimalsTop + document.getElementById('pianimals').offsetHeight+14;
-    
-    //MarchMadness
-    var ncaabracketLeft = ncaabracket.getBoundingClientRect().left + window.pageXOffset - ncaabracket.ownerDocument.documentElement.clientLeft - 8.5;
-    var ncaabracketTop = ncaabracket.getBoundingClientRect().top + window.pageYOffset - ncaabracket.ownerDocument.documentElement.clientTop -5;
-    var ncaabracketRight = ncaabracketLeft + document.getElementById('ncaabracket').offsetWidth+16;
-    var ncaabracketBottom = ncaabracketTop + document.getElementById('ncaabracket').offsetHeight+14;
 
 
-    //Area of About div for random dot background
-    /*^^&&var aboutTop = about.getBoundingClientRect().top + window.pageYOffset - about.ownerDocument.documentElement.clientTop;*/
-
-    
     
 	this.initialize = function(canvas_id){
 		canvas = document.getElementById(canvas_id);
@@ -110,8 +78,6 @@ function Banner() {
         bgContext.fillText(keyword2, 55, 550);
         
         
-		drawPaths();
-                
         /*
         //Fun Circles in about section
         for(d=0; d < 10; d++){
@@ -275,27 +241,6 @@ function Banner() {
         start();
     }
     
-    function drawPaths(){
-        bgContext.beginPath();
-        
-        bgContext.moveTo(800,400);
-        //bgContext.lineTo(rect.left-10,400);        
-        
-        //around Work
-        //Fix by calculating based off of rect.left+WIDTH*percent.
-        //i.e. Jason's example about massive browser window.
-        bgContext.lineWidth="10";
-        bgContext.lineTo(pianimalsLeft,400);
-        bgContext.lineTo(pianimalsLeft,pianimalsBottom);
-        bgContext.lineTo(ncaabracketLeft,ncaabracketTop);
-        bgContext.lineTo(ncaabracketLeft,ncaabracketBottom);
-        bgContext.lineTo(ncaabracketRight,ncaabracketBottom);
-        bgContext.lineTo(ncaabracketRight,ncaabracketTop);
-        bgContext.lineTo(NUboxRight,ncaabracketTop);
-        bgContext.lineTo(NUboxRight,NUboxTop);
-        bgContext.stroke();
-    }
-    
     function simulate(e) {
         var evt = document.createEvent("MouseEvents");
         evt.initMouseEvent("mousemove", true, true, window,
@@ -324,16 +269,4 @@ document.getElementById("loadButton").onclick=function(){
     document.getElementById("loader-wrapper").style.display="none";
     var banner = new Banner();
     banner.initialize("canvas");
-    $.jInvertScroll(['#scrollbox']);
-    $.jInvertScroll(['#canvas']);
 }
-
-var div = $('#call-out-scroll-title');
-$(window).scroll(function(){
-  div.fadeOut("slow");
-
-//More Segment exploration #breakEverything
- // analytics.track('User Scrolled', { location: 'mainpage', type: 'scrollEvent' });
-//end of more segment exploration
-    
-});
