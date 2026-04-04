@@ -288,7 +288,7 @@ header .intro-text .name {
     text-align: left;
     font-family: 'Quicksand',"Helvetica Neue";
     font-weight: 400;
-    font-size: clamp(1.5rem, 10.5vw, 5.7rem);
+    font-size: clamp(1.5rem, 9.8vw, 5.7rem);
     white-space: nowrap;
 }
 .intro-text{
