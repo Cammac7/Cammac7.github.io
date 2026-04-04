@@ -72,8 +72,8 @@ function Banner() {
         dotRadius = Math.max(2, Math.floor(denseness * 0.4));
 		bgContext.font = fontSize + 'px Arial';
 
-        bgContext.fillText(keyword, Math.floor(cwidth * 0.04), Math.floor(cheight * 0.42));
-        bgContext.fillText(keyword2, Math.floor(cwidth * 0.04), Math.floor(cheight * 0.42) + Math.floor(fontSize * 1.35));
+        bgContext.fillText(keyword, Math.floor(cwidth * 0.04), Math.floor(cheight * 0.33));
+        bgContext.fillText(keyword2, Math.floor(cwidth * 0.04), Math.floor(cheight * 0.33) + Math.floor(fontSize * 1.35));
         
         
         /*
