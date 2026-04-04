@@ -66,7 +66,7 @@ function Banner() {
 	var start = function(){
 		bgContext.fillStyle = "#333";
         bgContext.fontWeight = "300";
-        var fontSize = Math.floor(cheight * 0.13);
+        var fontSize = Math.min(Math.floor(cheight * 0.13), Math.floor(cwidth * 0.19));
 		bgContext.font = fontSize + 'px Arial';
 
         bgContext.fillText(keyword, Math.floor(cwidth * 0.04), Math.floor(cheight * 0.42));
