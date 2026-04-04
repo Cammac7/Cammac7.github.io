@@ -9,7 +9,8 @@ function Banner() {
 	var bgContext;
 	
 	var denseness = 10;
-    
+    var dotRadius = 4;
+
     //Bool to check if a resize has occured
     //var resized = false;
 	
@@ -67,6 +68,8 @@ function Banner() {
 		bgContext.fillStyle = "#333";
         bgContext.fontWeight = "300";
         var fontSize = Math.min(Math.floor(cheight * 0.13), Math.floor(cwidth * 0.19));
+        denseness = Math.max(5, Math.floor(fontSize / 12));
+        dotRadius = Math.max(2, Math.floor(denseness * 0.4));
 		bgContext.font = fontSize + 'px Arial';
 
         bgContext.fillText(keyword, Math.floor(cwidth * 0.04), Math.floor(cheight * 0.42));
@@ -189,7 +192,7 @@ function Banner() {
 			//Draw the circle
 			context.fillStyle = parts[i].c;
 			context.beginPath();
-			context.arc(parts[i].x2, parts[i].y2, 4 ,0 , Math.PI*2, true);
+			context.arc(parts[i].x2, parts[i].y2, dotRadius, 0, Math.PI*2, true);
 			context.closePath();
 	    	context.fill();	
 				
