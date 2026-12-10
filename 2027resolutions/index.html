@@ -454,14 +454,12 @@
     function updateQuestion() {
       const i = state.step;
       const a = state.answers[i];
-      const flaws = Quiz.isNegative(state.groups[i][0]);
-
       if (a.most === null) {
         $('prompt').textContent = 'Which is most like ' + who + '?';
-        $('hint').textContent = flaws ? 'All four are flaws. Pick the closest fit.' : '';
+        $('hint').textContent = '';
       } else if (a.least === null) {
         $('prompt').textContent = 'And least like ' + who + '?';
-        $('hint').textContent = flaws ? 'All four are flaws. Pick the closest fit.' : 'Even among strengths, one fits least.';
+        $('hint').textContent = '';
       } else {
         $('prompt').textContent = 'Most and least like ' + who;
         $('hint').textContent = 'Tap a pick to change it.';
